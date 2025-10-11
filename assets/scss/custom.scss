@@ -1,0 +1,214 @@
+/* ===========================
+   Hero-seksjon (full bredde)
+   =========================== */
+
+/* Seksjon uten ekstra bakgrunn/padding */
+#hero-video { background: transparent; padding-bottom: 0; }
+
+/* Fjern container-padding inni hero og la video gå kant-til-kant */
+#hero-video .container,
+#hero-video .universal-wrapper {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Tittel over videoen */
+.page-hero-title{
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* HERO VIDEO – full-bleed */
+.hero-video{
+  position: relative;
+  min-height: 68vh;         /* behold høyden */
+  width: 100vw;             /* full bredde på skjermen */
+  margin-left: 50%;         /* sentrer 100vw-element inne i smal container */
+  transform: translateX(-50%);
+  border-radius: 0;         /* sett 16px hvis du vil ha avrundede hjørner */
+  overflow: hidden;
+}
+
+.hero-video__media{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+
+/* Mørkere nederst for lesbarhet */
+.hero-video__scrim{
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.15) 30%, rgba(0,0,0,.65) 100%);
+}
+
+/* Innholdet helt nederst */
+.hero-video__content{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  justify-content: flex-end; align-items: center;
+  text-align: center; color: #fff;
+  padding: 2.25rem 1rem;   /* avstand fra bunnen */
+  z-index: 2;
+}
+
+.hero-video__content .tagline{
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  margin: 0 0 1rem;
+  opacity: .95;
+}
+
+.hero-video__cta{
+  display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center;
+}
+
+.btn{ display: inline-block; padding: .75rem 1.1rem; border-radius: .75rem; font-weight: 600; }
+.btn-primary{ background:#0ea5e9; color:#fff; border:0; }
+.btn-outline{ border:1px solid rgba(255,255,255,.7); color:#fff; }
+
+/* ===========================
+   Navbar-logo (lys/mørk) + størrelse
+   =========================== */
+
+.navbar-brand img { display: none !important; }  /* skjul temaets <img> */
+
+.navbar-brand{
+  --logo-h: 48px;       /* ← høyden på logoen */
+  --logo-ratio: 3.2;    /* ← bredde/høyde-forhold — juster ved behov */
+  display: inline-block;
+  height: var(--logo-h);
+  width: calc(var(--logo-h) * var(--logo-ratio));
+  background: center / contain no-repeat url("/media/logo.png");
+  margin-right: .5rem;
+}
+
+.dark .navbar-brand{
+  background-image: url("/media/logo-dark.png");
+}
+
+/* Litt større på desktop */
+@media (min-width: 992px){
+  .navbar-brand{ --logo-h: 58px; }
+}
+
+/* ===========================
+   People / Authors – kompakt liste: bilde + navn
+   =========================== */
+
+/* Gjelder både people-widget (med section_id=people-list) og /authors/ siden */
+#people-list .card,
+.page-authors .card,
+.list-authors .card,
+.section-authors .card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+/* Lite, rundt avatar-bilde */
+#people-list .avatar,
+.page-authors .avatar,
+.list-authors .avatar,
+.section-authors .avatar {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Kun navn – skjul ekstra info i kompakt visning */
+#people-list .portrait-title p,
+#people-list .position,
+#people-list .network-icon,
+.page-authors .portrait-title p,
+.page-authors .position,
+.page-authors .network-icon,
+.list-authors .portrait-title p,
+.list-authors .position,
+.list-authors .network-icon,
+.section-authors .portrait-title p,
+.section-authors .position,
+.section-authors .network-icon {
+  display: none !important;
+}
+
+/* Navnet litt kompakt */
+#people-list .portrait-title h2,
+.page-authors .portrait-title h2,
+.list-authors .portrait-title h2,
+.section-authors .portrait-title h2 {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* ===========================
+   Projects – skjul dato
+   =========================== */
+
+/* Skjul datofelt på prosjekt-liste/kort (section) */
+.section-project .article-metadata time,
+.section-project .article-date,
+.section-project .page-date {
+  display: none !important;
+}
+
+/* Og på enkelt-prosjekt (type) om temaet viser dato der også */
+.type-project .article-metadata time,
+.type-project .article-date,
+.type-project .page-date {
+  display: none !important;
+}
+
+/* Code that Cares – heading tweaks (kun denne siden med .ctc-wrapper) */
+.ctc h2{
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 1.25rem 0 .5rem;
+  letter-spacing: -0.01em;
+}
+
+.ctc h3{
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1rem 0 .5rem;
+}
+
+.ctc p { margin: .5rem 0 1rem; }
+.ctc strong { font-weight: 700; }
+
+/* CTA-knapp øverst */
+.ctc-cta-top { text-align: center; margin: 0 0 1rem; }
+
+/* Skjemaoppsett */
+.ctc-form form { max-width: 860px; margin: 0 auto; }
+.ctc-form .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ctc-form .form-grid .full { grid-column: 1 / -1; }
+
+.ctc-form label { font-weight: 600; display: block; margin-bottom: 6px; }
+.ctc-form input,
+.ctc-form textarea,
+.ctc-form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,.15);
+}
+.hidden { display: none !important; }
+
+@media (max-width: 768px) {
+  .ctc-form .form-grid { grid-template-columns: 1fr; }
+}
+

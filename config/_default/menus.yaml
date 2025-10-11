@@ -1,24 +1,20 @@
-# Navigation Links
-#   To link a homepage widget, specify the URL as a hash `#` followed by the filename of the
-#     desired widget in your `content/home/` folder.
-#   The weight parameter defines the order that the links will appear in.
-
 main:
-  - name: Tour
-    url: tour
-    weight: 10
-  - name: News
-    url: post
+  # (remove the People/Meet the Team entry here)
+  - name: "Projects"
+    url: "/project/"
     weight: 20
-  - name: People
-    url: people
+  - name: "Publications"
+    url: "/publication/"
     weight: 30
-  - name: Events
-    url: event
+  - name: "Partners"
+    url: "/organization/"
     weight: 40
-  - name: Publications
-    url: publication
+  - name: "Demos"
+    url: "/page/demos/"
     weight: 50
-  - name: Contact
-    url: contact
+  - name: "Code that Cares"
+    url: "/page/code-that-cares/"
+    weight: 45
+  - name: "Search"
+    url: "/page/search/"
     weight: 60

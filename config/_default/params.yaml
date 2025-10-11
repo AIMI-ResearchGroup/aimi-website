@@ -1,108 +1,95 @@
-# SITE SETUP
-# Guide: https://docs.hugoblox.com/tutorial/
-# Documentation: https://docs.hugoblox.com/
-# This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
-
-# Appearance
+# SITE SETUP — AIMI
 
 appearance:
   theme_day: minimal
-  theme_night:
+  theme_night: minimal
   font: native
   font_size: L
-
-# SEO
 
 marketing:
   seo:
     site_type: Organization
-    local_business_type: ''
-    org_name: ''
-    description: 'A highly-customizable Hugo research group theme powered by Wowchemy website builder.'
-    twitter: 'GetResearchDev'
+    local_business_type: ""
+    org_name: "AIMI — AI in Medical Imaging"
+    description: "AIMI is a research group advancing AI for medical imaging (radiology & oncology), focusing on generative MRI (synthetic contrast), segmentation, and sustainable AI. Partners include HMR, NTNU, OUS and Stanford."
+    twitter: ""
   analytics:
-    google_analytics: ''
-    baidu_tongji: ''
-    google_tag_manager: ''
-    microsoft_clarity: ''
+    google_analytics: ""        # vi bruker Plausible via head-custom.html
+    baidu_tongji: ""
+    google_tag_manager: ""
+    microsoft_clarity: ""
   verification:
-    google: ''
-    baidu: ''
-
-# Site header
+    google: ""
+    baidu: ""
 
 header:
   navbar:
     enable: true
     align: r
     show_logo: true
-    show_language: false
+    show_language: true         # vis språkvelger (NB/EN)
     show_day_night: true
     show_search: true
-    highlight_active_link: false
-
-# Site footer
+    highlight_active_link: true
 
 footer:
   copyright:
-    notice: '© {year} Me. This work is licensed under {license}'
+    notice: "© {year} AIMI — AI in Medical Imaging. This work is licensed under {license}"
     license:
       enable: true
-      allow_derivatives: false
-      share_alike: true
-      allow_commercial: false
-
-# Localization
+      allow_derivatives: true   # tillat bearbeidelser
+      share_alike: false
+      allow_commercial: false   # ikke-kommersielt (≈ CC BY-NC)
 
 locale:
-  date_format: 'Jan 2, 2006'
-  time_format: '3:04 PM'
+  date_format: "2 Jan 2006"
+  time_format: "15:04"
   address_format: en-us
-
-# Site features
 
 features:
   syntax_highlighter:
-    enable: false
+    enable: true
     extra_languages:
+      - python
+      - bash
+      - yaml
+      - json
       - r
       - latex
   math:
-    enable: false
+    enable: true                # LaTeX/MathJax i sider
   privacy_pack:
-    enable: false
+    enable: true                # GDPR-vennlige defaults
   repository:
-    url: 'https://github.com/<username>/<repository>'
+    url: "https://github.com/AIMI-ResearchGroup/aimi-website"
     content_dir: content
     branch: main
   avatar:
     gravatar: false
     shape: circle
   comment:
-    provider: ''
+    provider: ""                # kan settes til 'giscus'/'disqus' senere
     disqus:
-      shortname: ''
+      shortname: ""
       show_count: true
     commento:
-      url: ''
+      url: ""
     giscus:
-      repo: ''
-      repo_id: ''
-      category: ''
-      category_id: ''
+      repo: "AIMI-ResearchGroup/aimi-website"
+      repo_id: ""
+      category: "Comments"
+      category_id: ""
   search:
-    provider: wowchemy
+    provider: wowchemy          # header-søk (Pagefind = egen /page/search/)
     algolia:
-      app_id: ''
-      api_key: ''
-      index_name: ''
+      app_id: ""
+      api_key: ""
+      index_name: ""
       show_logo: false
   map:
-    provider: 'mapnik'
-    api_key: ''
+    provider: "mapnik"
+    api_key: ""
     zoom: 15
-
-# Extensions
 
 extensions:
   decap_cms:
@@ -111,8 +98,13 @@ extensions:
   academicons:
     enable: true
 
-# Citation style
-
 publications:
   date_format: January 2006
   citation_style: apa
+
+# ←← NB! BRANDING MÅ LIGGE HER (rot-nivå), ikke under "publications".
+#branding:
+#  logo: "media/logo.png"         # fil i static/media/
+#  logo_dark: "media/logo-dark.png"  # valgfritt
+#  favicon: "media/aimi-favicon.png"
+

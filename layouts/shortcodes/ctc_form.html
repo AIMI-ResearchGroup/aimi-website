@@ -1,0 +1,109 @@
+<!-- layouts/shortcodes/ctc_form.html -->
+<section id="idea-form" class="ctc-form card-like">
+  <h3 class="ctc-h3">Submit your hackathon idea</h3>
+  <p class="ctc-lead">Short and sweet — enough for us to judge feasibility for a 1-day build.</p>
+</section>
+
+<form name="ctc-idea"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      action="/thanks/">
+  <input type="hidden" name="form-name" value="ctc-idea">
+  <p class="hidden"><label>Don’t fill this out: <input name="bot-field"></label></p>
+
+  <div class="form-grid">
+    <div>
+      <label for="contact_name">Your name *</label>
+      <input id="contact_name" name="contact_name" type="text" required>
+    </div>
+
+    <div>
+      <label for="contact_email">Email *</label>
+      <input id="contact_email" name="contact_email" type="email" required>
+    </div>
+
+    <div>
+      <label for="org">Organization</label>
+      <input id="org" name="org" type="text" placeholder="Hospital/University/Company">
+    </div>
+
+    <div>
+      <label for="title">Idea title *</label>
+      <input id="title" name="title" type="text" required placeholder="E.g., Contrast-free MRI lesion triage">
+    </div>
+
+    <div class="full">
+      <label for="problem">Clinical problem & why it matters *</label>
+      <textarea id="problem" name="problem" rows="4" required
+                placeholder="What hurts today? Who benefits if this works?"></textarea>
+    </div>
+
+    <div class="full">
+      <label for="impact">Success metric</label>
+      <input id="impact" name="impact" type="text"
+             placeholder="e.g., Dice ≥ 0.85, AUROC ≥ 0.90, latency &lt; 200 ms">
+    </div>
+
+    <div>
+      <label for="data">Data availability *</label>
+      <select id="data" name="data" required>
+        <option value="">Select…</option>
+        <option>Public/synthetic only</option>
+        <option>Pre-approved local (no cloud)</option>
+        <option>We need guidance</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="privacy">Privacy & constraints</label>
+      <input id="privacy" name="privacy" type="text"
+             placeholder="DICOM hygiene, de-ID, GPU room, etc.">
+    </div>
+
+    <div class="full">
+      <label for="approach">Proposed approach</label>
+      <textarea id="approach" name="approach" rows="3"
+                placeholder="Baseline plan: data path, model idea, eval."></textarea>
+    </div>
+
+    <div class="full">
+      <label for="team">Who’s on the team?</label>
+      <input id="team" name="team" type="text"
+             placeholder="Clinician, ML, data — list names/roles if known">
+    </div>
+
+    <div class="full">
+      <label for="links">Links (optional)</label>
+      <input id="links" name="links" type="text" placeholder="GitHub, paper, dataset, etc.">
+    </div>
+
+    <div class="full">
+      <label><input type="checkbox" name="consent" value="yes" required>
+        I consent to AIMI storing this submission and contacting me about the hackathon.</label>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Send idea</button>
+</form>
+
+<style>
+.ctc-form.card-like {
+  background: var(--card-bg, #1f2937);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.15);
+  margin-top: 2rem;
+}
+.ctc-form .ctc-h3 { margin: 0 0 .5rem; }
+.ctc-form .ctc-lead { opacity:.9; margin:0 0 1rem; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:.9rem 1rem; margin-top:.5rem; }
+.form-grid .full { grid-column:1 / -1; }
+label { display:block; font-weight:600; margin-bottom:.35rem; }
+input[type="text"], input[type="email"], select, textarea {
+  width:100%; padding:.65rem .75rem; border-radius:8px;
+  border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.04);
+}
+button[type="submit"] { margin-top:.75rem; }
+.hidden { display:none; }
+</style>
