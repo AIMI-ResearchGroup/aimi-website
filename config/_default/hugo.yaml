@@ -1,10 +1,9 @@
 # Configuration of Hugo
 # Guide: https://docs.hugoblox.com/tutorial/
 # Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
-# YAML syntax: https://learnxinyminutes.com/docs/yaml/
 
-title: "AIMI — AI in Medical Imaging"        # Website name
-baseURL: "https://aimirg.netlify.app/"        # Bytt til https://aimi.no/ når domenet peker
+title: "AIMI — AI in Medical Imaging"
+baseURL: "https://aimirg.netlify.app/"   # Bytt til https://aimi.no/ når DNS peker
 
 ############################
 ## LANGUAGE
@@ -34,8 +33,9 @@ permalinks:
 
 disableAliases: true
 
-# Hold outputs enkle for å unngå manglende format-definisjoner
+# 👇 Tving total override av outputs (ingen merge fra moduler/tema)
 outputs:
+  _merge: none
   home: ["HTML", "RSS", "WebAppManifest"]
   section: ["HTML", "RSS"]
   taxonomy: ["HTML"]
