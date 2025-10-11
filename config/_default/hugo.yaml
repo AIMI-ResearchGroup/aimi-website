@@ -33,9 +33,26 @@ permalinks:
 
 disableAliases: true
 
-# 👇 Tving total override av outputs (ingen merge fra moduler/tema)
+# ---- Robust fix for "decap_cms_config not found" ----
+# 1) Definer YAML mediatype
+mediaTypes:
+  text/yaml:
+    suffixes: ["yml", "yaml"]
+
+# 2) Definer output formatet "decap_cms_config" slik at det alltid finnes
+outputFormats:
+  decap_cms_config:
+    name: "decap_cms_config"
+    mediaType: "text/yaml"
+    baseName: "config"
+    isPlainText: true
+    notAlternative: true
+    permalinkable: false
+
+# 3) Tving en enkel outputs-liste for vanlige formater.
+#    Merk: selv om et tema/plugin prøver å legge til "decap_cms_config",
+#    vil det nå finnes som definert over, så bygg stopper ikke.
 outputs:
-  _merge: none
   home: ["HTML", "RSS", "WebAppManifest"]
   section: ["HTML", "RSS"]
   taxonomy: ["HTML"]
