@@ -1,8 +1,7 @@
 ---
 title: "AIMI — AI in Medical Imaging"
-# gjør at Hugo alltid bygger forsiden (og ikke behandler den som utkast)
+type: widget_page   # eller 'landing' – begge støttes av Hugo Blox
 draft: false
-type: landing
 _build:
   render: always
   list: never
