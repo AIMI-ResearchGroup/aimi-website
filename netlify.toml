@@ -1,20 +1,12 @@
 [build]
   publish = "public"
-  # echo for å se hvilken versjon som faktisk brukes i loggen
-  command = "echo HUGO_VERSION=$HUGO_VERSION && hugo --gc --minify -b $URL --debug -v"
+  command = "hugo --gc --minify -b $URL"
 
 [build.environment]
-  HUGO_VERSION = "0.125.7"
+  HUGO_VERSION = "0.135.0"
   HUGO_EXTENDED = "true"
   HUGO_ENABLEGITINFO = "true"
   HUGO_ENV = "production"
-
-# Deploy Previews og branch deploys kan bruke samme kommando,
-# men vi lar dem arve ovenfor (kan slettes helt hvis du vil).
-# [context.deploy-preview]
-#   command = "hugo --gc --minify -b $DEPLOY_PRIME_URL --debug -v"
-# [context.branch-deploy]
-#   command = "hugo --gc --minify -b $DEPLOY_PRIME_URL --debug -v"
 
 [[plugins]]
   package = "netlify-plugin-hugo-cache-resources"
